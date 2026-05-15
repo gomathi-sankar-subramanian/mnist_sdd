@@ -1,0 +1,37 @@
+experiment:
+  name: "baseline"
+  seed: 42
+
+data:
+  root: "./data"
+  val_split: 0.1
+  batch_size: 64
+  num_workers: 2
+  normalize:
+    mean: 0.1307
+    std: 0.3081
+
+model:
+  hidden_dims: [256, 128]
+  activation: "relu"
+  dropout: 0.0
+
+train:
+  epochs: 20
+  learning_rate: 1.0e-3
+  weight_decay: 0.0
+  optimizer: "adam"
+  checkpoint_dir: "./runs"
+  log_interval: 100
+
+infer:
+  checkpoint: "./runs/baseline/best.pt"
+
+tune:
+  strategy: "grid"
+  n_trials: 20
+  search_space:
+    learning_rate: [1.0e-4, 1.0e-3, 1.0e-2]
+    hidden_dims: [[128], [256, 128], [512, 256, 128]]
+    dropout: [0.0, 0.3, 0.5]
+    batch_size: [32, 64, 128]
